@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}About — {{ brand.NAME }}{% endblock %}
+{% block description %}What we do and why: open source software, privacy by default, and sovereignty over your own data.{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// about</p>
+        <h1 class="page-title">We build software for people who want to <span class="accent">own it</span>.</h1>
+        <p class="page-lead">
+            The Code Mill is a small team software workshop. We design and ship custom
+            websites, Android apps, and tools, and we do it in the open.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container prose">
+        <div class="rivet-line" style="margin-bottom:32px;"></div>
+
+        <h2 class="prose-h">What we do</h2>
+        <p>
+            We take on a small number of projects at a time and bring each one to
+            production. We want to steer the internet away from the big tech ethos and into the hands 
+            of individuals and small businesses. Websites, Android apps, and
+            the custom tooling in between. If it can be built in the open, we're interested.
+        </p>
+
+        <h2 class="prose-h">The ethos</h2>
+        <p>
+            In an increasingly monitored world, most software is built to extract.
+            Extract attention, extract data, extract consent one dark pattern at a time.
+            We think there's a better way to build.
+        </p>
+        <ul class="principles">
+            <li>
+                <span class="principle-num">01</span>
+                <div>
+                    <h3>Open source first</h3>
+                    <p>The source ships with the product. You can read it, audit it, fork it, and keep it running when our engagement ends.</p>
+                </div>
+            </li>
+            <li>
+                <span class="principle-num">02</span>
+                <div>
+                    <h3>Privacy by default</h3>
+                    <p>No hidden telemetry, no third-party trackers, no "anonymous" analytics. You choose what happens to your data.</p>
+                </div>
+            </li>
+            <li>
+                <span class="principle-num">03</span>
+                <div>
+                    <h3>Data sovereignty</h3>
+                    <p>Your data lives on infrastructure you control. Self-hostable by default, exportable always, lock-in never.</p>
+                </div>
+            </li>
+            <li>
+                <span class="principle-num">04</span>
+                <div>
+                    <h3>Freedom of choice</h3>
+                    <p>Software should expand your options, not narrow them. We build tools that put decisions back in your hands, if you host with us, no lock-in, full transparency.</p>
+                </div>
+            </li>
+        </ul>
+
+        <h2 class="prose-h">Why "The Code Mill"</h2>
+        <p>
+            A mill takes raw material and works it into something precise, useful, and
+            lasting. We think of code the same way. Craft software shouldn't be a sales pitch or a black box. We think about software engineering the same way we think about mechanical engineering just well-made tools you can rely on.
+        </p>
+
+        <div class="rivet-line" style="margin-top:32px;"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-inline">
+            <div>
+                <h2 class="cta-title">Want to talk?</h2>
+                <p class="cta-sub">Project, idea, or just a question.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'contact' %}">Get in touch</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

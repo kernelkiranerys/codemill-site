@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+        <p class="eyebrow">// craft software · brought to production</p>
+        <h1 class="hero-title">
+            Software, <span class="accent">milled</span> to precision.
+        </h1>
+        <p class="hero-sub">
+            We build custom websites, Android apps, and tools. Open source first,
+            privacy by default. Your data, your choice, your sovereignty.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'contact' %}">Start a project</a>
+            <a class="btn btn-ghost" href="{{ brand.GITHUB_URL }}" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="hero-strip" aria-hidden="true">
+            <span class="rivet"></span>
+            <span class="hero-strip-line"></span>
+            <span class="rivet"></span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="work">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">01 / what we do</p>
+                <h2 class="section-title">Multiple disciplines, one workshop</h2>
+            </div>
+            <p class="section-aside">From concept to production-ready.</p>
+        </div>
+
+        <div class="project-cards">
+            <article class="project-card">
+                <a class="project-link" href="{% url 'foodpal' %}" aria-label="View the FoodPal project page"></a>
+                <div class="project-head">
+                    <span class="project-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 12h4l2-6 4 12 2-6h6"/>
+                        </svg>
+                    </span>
+                    <h3 class="project-name">FoodPal</h3>
+                    <span class="project-status">In development</span>
+                </div>
+                <p class="project-desc">
+                    Open-source macronutrient & fitness tracker for Android and
+                    security-focused OSs (GrapheneOS, LineageOS). Every byte of data
+                    stays on the device in a Room database — no Google proprietary
+                    libraries, no accounts, no telemetry. Nutrient insights draw on
+                    Open Food Facts so the database stays open and auditable.
+                </p>
+                <ul class="project-features">
+                    <li>On-device Room storage — offline-first, fully private</li>
+                    <li>Dashboard: calories, macros & micronutrients vs goals</li>
+                    <li>Food logging across breakfast, lunch, dinner & snacks</li>
+                    <li>Custom foods CRUD with full macro/micro nutrient fields</li>
+                    <li>Date carousel for navigating & copying past logs</li>
+                    <li>Editable macro & micronutrient goal targets</li>
+                </ul>
+                <div class="project-foot">
+                    <ul class="project-tags">
+                        <li>Kotlin</li>
+                        <li>Jetpack Compose</li>
+                        <li>Room</li>
+                        <li>Material3</li>
+                    </ul>
+                    <a class="btn btn-ghost" href="https://github.com/thecodemill63/FoodPal" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <a class="project-link" href="{% url 'meshtastic_tui' %}" aria-label="View the Meshtastic TUI project page"></a>
+                <div class="project-head">
+                    <span class="project-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="16" rx="1"/>
+                            <path d="M7 9l3 3-3 3M13 15h4"/>
+                        </svg>
+                    </span>
+                    <h3 class="project-name">Meshtastic TUI</h3>
+                    <span class="project-status">In development</span>
+                </div>
+                <p class="project-desc">
+                    A terminal user interface for Meshtastic nodes, packaged for NixOS.
+                    Monitor mesh traffic, send and receive messages, and configure the
+                    radio over serial or TCP — all from a tty, with the node declared as
+                    a NixOS service. No carrier, no cloud relay, no telemetry.
+                </p>
+                <ul class="project-features">
+                    <li>TUI runs over SSH, tmux, or a serial console</li>
+                    <li>Talks to Meshtastic radio over serial or TCP</li>
+                    <li>Packaged as a Nix flake for reproducible builds</li>
+                    <li>Declared as a systemd service in configuration.nix</li>
+                    <li>Live traffic monitor, message compose, node status</li>
+                    <li>Offline by design — no cloud path, anywhere</li>
+                </ul>
+                <div class="project-foot">
+                    <ul class="project-tags">
+                        <li>Meshtastic</li>
+                        <li>LoRa</li>
+                        <li>NixOS</li>
+                        <li>TUI</li>
+                    </ul>
+                    <a class="btn btn-ghost" href="https://github.com/thecodemill63/meshtastic-tui" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section process">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">02 / how we work</p>
+                <h2 class="section-title">From spec to shipped</h2>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">01</span>
+                <h3 class="step-title">Discover</h3>
+                <p class="step-body">
+                    We talk through the problem, the constraints, and the people involved.
+                    No assumptions, no jargon — just a clear picture of what success looks like.
+                </p>
+            </li>
+            <li class="step">
+                <span class="step-num">02</span>
+                <h3 class="step-title">Design</h3>
+                <p class="step-body">
+                    Sketches, flows, and architecture. We agree on what we're building
+                    before a line of production code is written.
+                </p>
+            </li>
+            <li class="step">
+                <span class="step-num">03</span>
+                <h3 class="step-title">Build</h3>
+                <p class="step-body">
+                    Iterative, in the open, against a real environment. You see progress
+                    continuously and steer as we go.
+                </p>
+            </li>
+            <li class="step">
+                <span class="step-num">04</span>
+                <h3 class="step-title">Ship</h3>
+                <p class="step-body">
+                    Deployed, documented, and handed over. You own the result —
+                    source code, infrastructure, and the keys.
+                </p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-band">
+    <div class="container cta-inner">
+        <div>
+            <h2 class="cta-title">Have a project in mind?</h2>
+            <p class="cta-sub">Tell us what you're trying to build. We'll tell you honestly whether I can help.</p>
+        </div>
+        <a class="btn btn-primary cta-btn" href="{% url 'contact' %}">Get in touch</a>
+    </div>
+</section>
+
+{% endblock %}

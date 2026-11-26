@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Meshtastic TUI — {{ brand.NAME }}{% endblock %}
+{% block description %}A terminal user interface for Meshtastic nodes, packaged for NixOS. Monitor mesh traffic, send and receive messages, and configure the radio over serial or TCP — no cloud relay, no telemetry.{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// project · in development</p>
+        <h1 class="page-title">Meshtastic TUI</h1>
+        <p class="page-lead">
+            A terminal user interface for Meshtastic nodes, packaged for NixOS.
+            Monitor mesh traffic, send and receive messages, and configure the radio
+            over serial or TCP — all from a tty, with the node declared as a NixOS
+            service. No carrier, no cloud relay, no telemetry.
+        </p>
+        <a class="btn btn-ghost project-source" href="https://github.com/thecodemill63/meshtastic-tui" target="_blank" rel="noopener">View source on GitHub</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <!-- ===== Development lifecycle ===== -->
+        <div class="dev-progress">
+            <div class="dev-progress-head">
+                <span class="eyebrow">Development lifecycle</span>
+                <span class="dev-progress-now">Currently: In Development</span>
+            </div>
+            <ol class="dev-bar" style="--fill: 20%;">
+                <li class="dev-stage done">
+                    <span class="dev-dot" aria-hidden="true"></span>
+                    <span class="dev-label">Concept</span>
+                </li>
+                <li class="dev-stage active">
+                    <span class="dev-dot" aria-hidden="true"></span>
+                    <span class="dev-label">In Development</span>
+                </li>
+                <li class="dev-stage">
+                    <span class="dev-dot" aria-hidden="true"></span>
+                    <span class="dev-label">Alpha Testing</span>
+                </li>
+                <li class="dev-stage">
+                    <span class="dev-dot" aria-hidden="true"></span>
+                    <span class="dev-label">Beta Testing</span>
+                </li>
+                <li class="dev-stage">
+                    <span class="dev-dot" aria-hidden="true"></span>
+                    <span class="dev-label">Released</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- ===== Video placeholder ===== -->
+        <div class="video-block">
+            <!-- Replace this block with the YouTube <iframe> embed once the demo video is ready.
+                 The .video-block stays 16:9 via aspect-ratio; the iframe should be width:100%;height:100%. -->
+            <div class="video-ph" role="img" aria-label="Demo video coming soon">
+                <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </span>
+                <span class="video-ph-text">Demo video coming soon</span>
+            </div>
+        </div>
+
+        <!-- ===== Ethos write-up ===== -->
+        <div class="prose project-prose">
+            <div class="rivet-line" style="margin-bottom:32px;"></div>
+
+            <h2 class="prose-h">Why it exists</h2>
+            <p>
+                A phone is not really a communication tool. It is a client of a
+                communication system — one operated by a carrier, a chat-app vendor,
+                and a cloud provider, any of which can go dark without notice. When
+                the cell tower loses power, the fibre is cut, or the cloud provider
+                has a bad Tuesday, the phone in your pocket becomes expensive glass.
+                Meshtastic runs the other way: each radio is a node, messages hop
+                from node to node over LoRa, and the network's reach grows with every
+                node added. No carrier, no central server, no monthly bill.
+            </p>
+            <p>
+                This TUI is for the operator of one of those nodes — the person who
+                wants to keep an eye on traffic, send and receive messages, and
+                configure the radio from whatever terminal they happen to be on,
+                without standing up a full GUI stack to do it.
+            </p>
+
+            <h2 class="prose-h">Why a TUI</h2>
+            <p>
+                A terminal interface is the smallest possible surface that still does
+                real work. It runs over SSH, in tmux, on a serial console, in a
+                phone's terminal app, or on the cheapest single-board computer with a
+                display-free life. There is no browser, no Electron runtime, no
+                toolkit that needs a display server — just bytes on a tty. It is the
+                same reason Meshtastic itself runs quietly on a cheap LoRa board
+                rather than a flagship phone: the right amount of interface for the
+                job.
+            </p>
+            <p>
+                A TUI also composes. Its output can be piped, logged, scripted, or
+                fed into another tool. Try doing that with a web dashboard.
+            </p>
+
+            <h2 class="prose-h">Why NixOS</h2>
+            <p>
+                NixOS treats the entire system as a declarative configuration. The
+                Meshtastic node — its serial device path, the TUI service that runs
+                at boot, its user and permissions, the firewall rules around it —
+                becomes a few lines in <code class="mono">configuration.nix</code>.
+                Reproduce the install on a new box by copying a file. Roll back a
+                broken change with a single boot entry. There is no
+                <code class="mono">apt install</code> that mutated state on you in
+                2022 and is now load-bearing.
+            </p>
+            <p>
+                NixOS also makes packaging honest. The TUI's dependencies are
+                declared in a flake; they hash to the same bits on your machine and
+                mine. That matters for a tool you might run on the box doing disaster
+                comms for your street — predictable, reproducible state is the whole
+                game.
+            </p>
+
+            <h2 class="prose-h">Off-grid by design</h2>
+            <p>
+                There is no telemetry here because there is no path for it. The TUI
+                talks to the radio over a serial or TCP socket and stops. No
+                account, no cloud relay, no "share anonymous usage data to help us
+                improve". The mesh itself is the network; the node is the only
+                server, and you own it. If the internet is gone, the TUI still
+                works, the node still relays, and the messages still hop.
+            </p>
+
+            <h2 class="prose-h">Open source, open hardware, open spectrum</h2>
+            <p>
+                LoRa operates in license-free ISM bands — spectrum that belongs to
+                no carrier and cannot be sold back to you. The Meshtastic firmware is
+                open source, the radio hardware is largely open, and the software on
+                top — this TUI included — is open source as well. If the project
+                disappears tomorrow, your node keeps running, your mesh keeps
+                routing, and your copy of the source keeps compiling. Nothing about
+                that depends on us.
+            </p>
+
+            <div class="rivet-line" style="margin-top:32px;"></div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-inline">
+            <div>
+                <h2 class="cta-title">Want to follow along?</h2>
+                <p class="cta-sub">Watch the repo, or get in touch if you'd like to test.</p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/thecodemill63/meshtastic-tui" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

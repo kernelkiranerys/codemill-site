@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} — {{ brand.NAME }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// blog · {{ post.category }}</p>
+        <h1 class="page-title">Google expands Play Integrity <span class="accent">age signals</span> worldwide</h1>
+        <p class="blog-post-date">{{ post.date|date:"j F Y" }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="video-block">
+            <div class="video-ph" role="img" aria-label="Video coming soon">
+                <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </span>
+                <span class="video-ph-text">Video coming soon</span>
+            </div>
+        </div>
+
+        <div class="prose project-prose">
+            <div class="rivet-line" style="margin-bottom:32px;"></div>
+
+            <h2 class="prose-h">What's happening</h2>
+            <p>
+                Google is expanding its Play Integrity signals API to all users
+                worldwide. The system puts every Google Play account into an
+                age bracket: 0 to 12, 13 to 15, 16 to 17, or 18 plus. By
+                default, you'll be sorted into one of these categories.
+                Developers can redraw the boundaries in the Play Console,
+                setting a minimum age of 13 or 17, for example, but the
+                metadata is there, and it sticks with your account.
+            </p>
+            <p>
+                Google frames this as a response to age verification laws
+                moving through US state legislatures and other jurisdictions.
+                The API already returns age data in Brazil. The verification
+                flow already runs in Texas. By the end of the year, the system
+                reaches every Google Play account on the planet. Once
+                verification becomes legally mandatory, all a legislature has
+                to do is require what Google has already shipped.
+            </p>
+
+            <h2 class="prose-h">On record against it, while shipping it</h2>
+            <p>
+                Here's where it gets cynical. Google is on record saying it
+                opposes these laws. The developer support page says the
+                company has "user privacy and trust concerns" with the new
+                verification laws. The very same sentence says Google Play
+                has "designed API systems and tools to help developers
+                comply."
+            </p>
+            <p>
+                They're playing both ends. On one side: wink, wink, we're on
+                your side, we're against this. On the other: we've built the
+                infrastructure, we're shipping it worldwide, and once the law
+                catches up, the compliance layer is already in place. It's a
+                dog whistle in both directions, signalling concern to users
+                who care about privacy while delivering the tools to the
+                regulators and developers who want the data.
+            </p>
+            <p>
+                Apple did the same thing. iOS pushed a test version of age
+                verification to UK phones, accidentally, or maybe
+                intentionally, six months to a year before it was legally
+                required, while still publicly positioning against it. The
+                pattern is consistent: publicly oppose, privately build, ship
+                early, and then shrug when the law arrives because the tool
+                is already there.
+            </p>
+
+            <h2 class="prose-h">Why this matters</h2>
+            <p>
+                Before this, apps asked you for a date of birth when you signed
+                up. Everybody lied. You could put your age as 100 and that was
+                the end of it. The app had no way to verify, and the metadata
+                was unreliable enough to be meaningless for precise targeting.
+            </p>
+            <p>
+                Now, for users who don't actively circumvent the system, Google
+                is pinning people, including kids under 18, into a narrow age
+                bracket that stays with their Google account permanently. Data
+                brokers already have files on most people. This gives them a
+                verified, Google-attested age signal that can be cross-referenced
+                with everything else they already hold.
+            </p>
+            <p>
+                If your banking app now requires you to verify your age through
+                Google, Google knows you bank there. That can be cross-referenced
+                with location data, browsing history, and everything else in
+                their profile to build a more efficient picture of who you are
+                and what you're worth to advertisers. This isn't a theoretical
+                risk. It's the business model of the biggest data collection
+                company on the planet.
+            </p>
+
+            <h2 class="prose-h">What you can do</h2>
+            <p>
+                The only thing you can really do is not use them. Let it die,
+                vote with your wallet. There are alternatives. There are tons
+                of videos on this channel about exactly those alternatives.
+                GrapheneOS, F-Droid, open source apps that don't require Google
+                Play services and don't feed your data back to the mothership.
+            </p>
+            <p>
+                It seems daunting and scary if you're not technical. It's not
+                your fault. There's tons of material on the internet explaining
+                how to get off stock Android or iOS and explore other options.
+                It's a bit of a hassle to switch, but you can solve it, and
+                once it's done, it's done.
+            </p>
+            <p>
+                The internet is splitting. Software is splitting. Free and open
+                source is going to keep growing as the surveillance layer
+                gets more aggressive. That's what this channel is about: building
+                the open source alternatives, one app at a time, so that when
+                people are ready to switch, the software is waiting for them.
+            </p>
+
+            <div class="rivet-line" style="margin-top:32px;"></div>
+        </div>
+
+        <div class="blog-tags-row">
+            {% for tag in post.tags %}
+            <span class="blog-tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <a class="blog-back" href="{% url 'blog_index' %}">&larr; Back to blog</a>
+    </div>
+</section>
+
+{% endblock %}

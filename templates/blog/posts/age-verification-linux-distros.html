@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} — {{ brand.NAME }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// blog · {{ post.category }}</p>
+        <h1 class="page-title">Age verification hits <span class="accent">Linux distributions</span></h1>
+        <p class="blog-post-date">{{ post.date|date:"j F Y" }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="video-block">
+            <div class="video-ph" role="img" aria-label="Video coming soon">
+                <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </span>
+                <span class="video-ph-text">Video coming soon</span>
+            </div>
+        </div>
+
+        <div class="prose project-prose">
+            <div class="rivet-line" style="margin-bottom:32px;"></div>
+
+            <h2 class="prose-h">GrapheneOS says no</h2>
+            <p>
+                GrapheneOS announced that it won't implement the age data
+                collection that a wave of new laws demand. It will remain usable
+                by anyone, anywhere in the world, without requiring personal
+                information, identification, or an account. That has always
+                been the ethos, and it's the way every operating system should
+                work. You shouldn't have to plug your government ID into your
+                phone, your computer, or your fridge just to use it.
+            </p>
+            <p>
+                This stance was expected. GrapheneOS is a privacy-focused
+                Android fork; refusing to collect age data on the device is
+                consistent with everything else they do. But what's more
+                interesting is what's happening across the rest of the
+                operating system landscape, and especially in the Linux
+                ecosystem, where the responses are surprisingly varied.
+            </p>
+
+            <h2 class="prose-h">Windows rolls over</h2>
+            <p>
+                Windows has already implemented age verification on the OS.
+                Coming to a Windows machine near you: put your government ID in
+                here. They'll make sure it's safe, they promise. Microsoft
+                folded without much resistance, which is consistent with their
+                general direction of travel. But the Linux ecosystem is where
+                things get genuinely interesting.
+            </p>
+
+            <h2 class="prose-h">systemd folds, the community forks</h2>
+            <p>
+                systemd, the init system that sits at the core of almost every
+                mainstream Linux distribution, merged age verification support
+                in March. A community revert attempt was rejected. The
+                conversation was locked after 945 comments. The feature shipped
+                in the stable release in June, along with a companion
+                xdg-desktop-portal changeset.
+            </p>
+            <p>
+                But this is open source, so the fork appeared immediately. A
+                project called "libertated systemd" strips the age verification
+                field out. Distributions that aren't interested in digital IDs
+                for their users will simply use that fork instead. This is how
+                the open source ecosystem responds to pressure that the
+                corporate world can't resist: it splits, and the version without
+                the surveillance wins over time.
+            </p>
+
+            <h2 class="prose-h">The distro-by-distro response</h2>
+            <p>
+                There's a website, agelesslinux.org, that tracks where each
+                distribution stands. The responses are all over the map:
+            </p>
+            <p>
+                Ubuntu is "watching." Fedora is "exploring." Debian is
+                "discussing." System76 is politically opposed and actively
+                lobbying, but hasn't committed to refusing. Arch Linux didn't
+                respond at all, which, honestly, is the best response.
+            </p>
+            <p>
+                NixOS, which I run on all my servers, has a privacy focus
+                baked into its DNA, so its position is interesting and worth
+                watching. Midnight BSD shipped it without protest. Arch Linux 32,
+                a legacy fork, took the bizarre step of excluding users in
+                California and Brazil from downloading their own product,
+                which is hilariously futile, since anyone can just use a VPN.
+            </p>
+            <p>
+                David Heinemeier Hansson's Omakub, an opinionated Arch fork
+                aimed at developers, which I use on one of my laptops as a
+                daily driver, straight-up refused. That's the right answer.
+            </p>
+
+            <h2 class="prose-h">The same pattern as the Online Safety Act</h2>
+            <p>
+                This mirrors what happened with the UK's Online Safety Act.
+                Ofcom, the body that enforces it, threatened companies with
+                fines of up to \u00a317 million or their annual turnover. Many
+                companies, even those outside the UK, folded and implemented
+                age verification. But 4chan and others just laughed, because
+                they're in the US and aren't beholden to British law. The
+                threat only works on entities that have something to lose in a
+                specific jurisdiction.
+            </p>
+            <p>
+                For the open source community, these measures are temporarily
+                working. But all that's going to happen is what always happens
+                with open source: it forks, it splits, and people move to the
+                version that respects them. systemd forked. The distributions
+                that shipped the surveillance will see their user base drop as
+                people migrate to the forks.
+            </p>
+
+            <h2 class="prose-h">You can't stop open source</h2>
+            <p>
+                Even the regular non-technical person, when their browser
+                starts requiring an ID to do the most basic things, is going
+                to look for alternatives. And the alternatives will be there,
+                because the open source community builds them. It always does.
+            </p>
+            <p>
+                Some of the larger community projects and proprietary software
+                that have already implemented age verification are probably
+                going to have to take a really hard look at their position in
+                12 months' time. When users leave, the calculus changes. The
+                only way to fight this is to make good decisions with your own
+                digital privacy, and to support the projects that refuse.
+            </p>
+            <p>
+                It's not as doom and gloom as it looks. The open source
+                community and privacy advocates are going to code around it.
+                We might have to make some exceptions in the short term, but
+                in the long term, you can't stop open source software.
+            </p>
+
+            <div class="rivet-line" style="margin-top:32px;"></div>
+        </div>
+
+        <div class="blog-tags-row">
+            {% for tag in post.tags %}
+            <span class="blog-tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <a class="blog-back" href="{% url 'blog_index' %}">&larr; Back to blog</a>
+    </div>
+</section>
+
+{% endblock %}

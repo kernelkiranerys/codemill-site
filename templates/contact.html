@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static signal_qr %}
+
+{% block title %}Contact · {{ brand.NAME }}{% endblock %}
+{% block description %}Get in touch on Signal.{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// contact</p>
+        <h1 class="page-title">Reach us on <span class="accent">Signal</span>.</h1>
+        <p class="page-lead">
+            No forms, no inbox, no third-party trackers. Scan the QR with your
+            phone camera or open Signal and start a chat directly.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+
+        <div class="signal-card">
+            <div class="signal-qr">
+                {% signal_qr %}
+            </div>
+            <div class="signal-meta">
+                <span class="signal-logo" aria-hidden="true">
+                    <img src="{% static 'signal.png' %}" alt="Signal" width="56" height="56">
+                </span>
+                <h2 class="signal-handle">{{ brand.SIGNAL_USERNAME }}</h2>
+                <p class="signal-note">Scan with your phone camera, or copy the username into Signal.</p>
+            </div>
+        </div>
+
+        <aside class="contact-aside">
+            <div class="aside-block">
+                <h3 class="footer-head">Why Signal</h3>
+                <p class="aside-text">
+                    End-to-end encrypted, no metadata harvesting, open source.
+                    The most private way to reach me without leaving a trail.
+                </p>
+            </div>
+            <div class="aside-block">
+                <h3 class="footer-head">Don't have Signal?</h3>
+                <p class="aside-text">
+                    <a class="aside-link" href="https://signal.org/download/" target="_blank" rel="noopener">Download it here →</a>
+                    Available on iOS, Android, Windows, macOS, and Linux.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+{% endblock %}

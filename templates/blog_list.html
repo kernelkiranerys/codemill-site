@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog — {{ brand.NAME }}{% endblock %}
+{% block description %}Videos, write-ups, and build logs on privacy, open source software, and the tools we build.{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="container">
+        <p class="eyebrow">// blog</p>
+        <h1 class="page-title">Writing & builds</h1>
+        <p class="page-lead">
+            Videos, write-ups, and build logs on privacy, open source, and the
+            software we make. Runs alongside the YouTube channel.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="blog-grid">
+            {% for post in posts %}
+            <article class="blog-card">
+                <a class="project-link" href="{% url 'blog_detail' post.slug %}" aria-label="Read {{ post.title }}"></a>
+                <div class="blog-video-ph" aria-hidden="true">
+                    <span class="blog-video-play">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </span>
+                </div>
+                <div class="blog-card-body">
+                    <div class="blog-meta">
+                        <span class="blog-date">{{ post.date|date:"j M Y" }}</span>
+                        <span class="blog-cat">{{ post.category }}</span>
+                    </div>
+                    <h3 class="blog-title">{{ post.title }}</h3>
+                    <p class="blog-excerpt">{{ post.excerpt }}</p>
+                    <span class="blog-read-more">Read &rarr;</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
